@@ -70,7 +70,7 @@ module.exports = class IthoAutotempWifi extends Homey.Device {
     this.pollingInterval = this.homey.setInterval(() => {
       this.updateStatus().catch((err) => this.log('Poll error:', err.message));
     }, (this.settings.refreshInterval ?? 30) * 1000);
-    this._scheduleRooms(ROOMS_INTERVAL_MS);
+    this._scheduleRooms(this._roomsReading ? ROOMS_READING_INTERVAL_MS : ROOMS_INTERVAL_MS);
 
     this._updateFirmwareInfo().catch(this.error);
     this.otaPollingInterval = this.homey.setInterval(() => {
