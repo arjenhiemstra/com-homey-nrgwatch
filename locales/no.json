@@ -19,6 +19,7 @@
   },
   "errors": {
     "device_unreachable": "Enheten er ikke tilgjengelig. Kontroller IP-adressen og nettverkstilkoblingen.",
-    "api_v2_required": "Boost-modus krever REST API v2 (fastvare 3.0.0 eller nyere)."
+    "api_v2_required": "Boost-modus krever REST API v2 (fastvare 3.0.0 eller nyere).",
+    "rf_read_only": "Denne enheten viser bare status for en enhet modulen avlytter. Legg til en sendende fjernkontroll på modulen (siden RF devices) for å styre den."
   }
 }

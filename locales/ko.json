@@ -19,6 +19,7 @@
   },
   "errors": {
     "device_unreachable": "장치에 연결할 수 없습니다. IP 주소와 네트워크 연결을 확인하세요.",
-    "api_v2_required": "부스트 모드에는 REST API v2(펌웨어 3.0.0 이상)가 필요합니다."
+    "api_v2_required": "부스트 모드에는 REST API v2(펌웨어 3.0.0 이상)가 필요합니다.",
+    "rf_read_only": "이 장치는 모듈이 수신하는 유닛의 상태만 표시합니다. 제어하려면 모듈(RF devices 페이지)에 송신 리모컨을 추가하세요."
   }
 }

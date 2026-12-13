@@ -21,6 +21,7 @@
   },
   "errors": {
     "device_unreachable": "Device is not reachable. Check the IP address and network connection.",
-    "api_v2_required": "Boost mode requires REST API v2 (firmware 3.0.0 or newer)."
+    "api_v2_required": "Boost mode requires REST API v2 (firmware 3.0.0 or newer).",
+    "rf_read_only": "This device only shows the status of a unit the module overhears. Add a send remote on the module (RF devices page) to control it."
   }
 }

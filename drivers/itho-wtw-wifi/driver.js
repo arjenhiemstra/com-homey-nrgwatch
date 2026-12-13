@@ -92,11 +92,20 @@ module.exports = class IthoWTWWifiDriver extends Homey.Driver {
 
       });
 
-      // Add one entry per SEND remote (e.g. HRU400 controlled via RF next to an I2C WPU)
+      // Add one entry per SEND remote (e.g. HRU400 controlled via RF next to an I2C WPU).
+      // A module without a wired unit (RF standalone) gets only RF entries: its I2C
+      // status is empty, so the base entry is dropped.
       const rfDevices = [];
+      const standalone = [];
       for (const base of this.devices) {
-        rfDevices.push(...await this.findRfDevices(base, data));
+        const rf = await this.findRfDevices(base, data);
+        rfDevices.push(...rf);
+        if (await this.isStandalone(base, data)) {
+          standalone.push(base);
+          rfDevices.push(...this.findRfSourceDevices(base, rf));
+        }
       }
+      this.devices = this.devices.filter((d) => !standalone.includes(d));
       this.devices.push(...rfDevices);
 
       await session.showView('list_devices');
@@ -113,6 +122,55 @@ module.exports = class IthoWTWWifiDriver extends Homey.Driver {
         return Promise.reject(error);
       }
     });
+  }
+
+  /**
+   * True when the module runs RF standalone (no wired unit). Old firmware without
+   * /deviceinfo counts as not standalone.
+   * @param {Object} base - Base device entry (name, data, settings)
+   * @param {Object} data - Pair form data (username, password)
+   * @returns {Promise<boolean>}
+   */
+  async isStandalone(base, data) {
+    try {
+      const api = new NRGWatchApi();
+      api.setHomeyObject(this.homey);
+      api.setSettings(base.settings.host, data.username || '', data.password || '', !!data.username, false, 0, true);
+      const info = await api.getDeviceInfo();
+      this._rfSources = await api.getRfStatusSources().catch(() => []);
+      return NRGWatchApi.isRfStandalone(info);
+    } catch (error) {
+      this.log('isStandalone skipped:', error.message);
+      return false;
+    }
+  }
+
+  /**
+   * Builds read-only entries for RF status sources that no SEND remote controls, so a
+   * standalone module still shows the units it overhears. Commands on these entries
+   * fail with a clear message (store.readOnly).
+   * @param {Object} base - Base device entry
+   * @param {Array<Object>} rfDevices - Entries already built for SEND remotes
+   * @returns {Array<Object>} Device entries
+   */
+  findRfSourceDevices(base, rfDevices) {
+    const covered = new Set(rfDevices.map((d) => d.settings.rfSourceId).filter(Boolean));
+    return (this._rfSources || [])
+      .filter((s) => s.id && !covered.has(s.id))
+      .map((source) => ({
+        name: `${base.name} - ${source.name || source.id}`,
+        data: { id: `${base.data.id}-src-${source.id.replace(/:/g, '')}` },
+        store: { discoveryId: base.data.id, readOnly: true },
+        settings: Object.assign({}, base.settings, {
+          useApiV2: true,
+          enableVirtualRemote: false,
+          statusSource: 'rfstatus',
+          rfDeviceIndex: '0',
+          rfDeviceType: 'rft-cve',
+          rfSourceId: source.id,
+          rfSourceName: source.name || '',
+        }),
+      }));
   }
 
   /**

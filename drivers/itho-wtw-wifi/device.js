@@ -79,6 +79,9 @@ module.exports = class IthoWTWWifi extends Homey.Device {
   }
 
   async _setFanMode(mode) {
+    if (this.getStoreValue('readOnly')) {
+      throw new Error(this.homey.__('errors.rf_read_only'));
+    }
     await this.api.setFanMode(mode, !(this.settings.enableVirtualRemote ?? false));
   }
 
@@ -148,6 +151,9 @@ module.exports = class IthoWTWWifi extends Homey.Device {
 
     this.registerCapabilityListener('fan_speed', async (value) => {
       this.log('Setting fan_speed to', value);
+      if (this.getStoreValue('readOnly')) {
+        throw new Error(this.homey.__('errors.rf_read_only'));
+      }
       await this.api.setFanSpeed(fanSpeedRatioToPercentage(value));
       await this.setCapabilityValue('measure_speed.fan_speed_percentage', fanSpeedRatioToPercentage(value));
       await this._updateLastCommandSource();

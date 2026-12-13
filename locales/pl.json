@@ -19,6 +19,7 @@
   },
   "errors": {
     "device_unreachable": "Urządzenie jest niedostępne. Sprawdź adres IP i połączenie sieciowe.",
-    "api_v2_required": "Tryb boost wymaga REST API v2 (firmware 3.0.0 lub nowszy)."
+    "api_v2_required": "Tryb boost wymaga REST API v2 (firmware 3.0.0 lub nowszy).",
+    "rf_read_only": "To urządzenie pokazuje tylko stan jednostki, którą moduł odbiera. Dodaj nadający pilot na module (strona RF devices), aby nią sterować."
   }
 }

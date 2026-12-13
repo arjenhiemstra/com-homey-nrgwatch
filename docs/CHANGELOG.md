@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- WTW pairing: a module without a wired unit (`itho_rf_standalone` or an unreadable device type) gets no device for the wired unit; every tracked RF status source without a send remote is offered as a read only device (`store.readOnly`), commands on it fail with `errors.rf_read_only`. `NRGWatchApi.isRfStandalone(info)`.
+
 ### Fixed
 - `WPU_MANUAL_CONTROLS`: `ch_release` 32 → 33, `cooling_release` 33 → 34 (module wiki, "Manual control").
 - `setWpuSetting()` used firmware label ids as setting indexes. The index differs per WPU firmware table, so other settings could be written. It now resolves the index by label (`findSettingIndex()`) and writes nothing without an exact match. **Anyone who used the `wpu_set_setting` card should check the heat pump settings.**

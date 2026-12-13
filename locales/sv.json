@@ -19,6 +19,7 @@
   },
   "errors": {
     "device_unreachable": "Enheten är inte nåbar. Kontrollera IP-adressen och nätverksanslutningen.",
-    "api_v2_required": "Boostläge kräver REST API v2 (firmware 3.0.0 eller senare)."
+    "api_v2_required": "Boostläge kräver REST API v2 (firmware 3.0.0 eller senare).",
+    "rf_read_only": "Den här enheten visar bara status för en enhet som modulen avlyssnar. Lägg till en sändande fjärrkontroll på modulen (sidan RF devices) för att styra den."
   }
 }

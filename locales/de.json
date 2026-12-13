@@ -19,6 +19,7 @@
   },
   "errors": {
     "device_unreachable": "Gerät ist nicht erreichbar. Überprüfen Sie die IP-Adresse und Netzwerkverbindung.",
-    "api_v2_required": "Der Boost-Modus erfordert REST API v2 (Firmware 3.0.0 oder neuer)."
+    "api_v2_required": "Der Boost-Modus erfordert REST API v2 (Firmware 3.0.0 oder neuer).",
+    "rf_read_only": "Dieses Gerät zeigt nur den Status einer Einheit, die das Modul mithört. Fügen Sie auf dem Modul eine sendende Fernbedienung hinzu (Seite RF devices), um zu steuern."
   }
 }
