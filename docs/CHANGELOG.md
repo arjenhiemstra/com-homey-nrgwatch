@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `WPU_MANUAL_CONTROLS`: `ch_release` 32 → 33, `cooling_release` 33 → 34 (module wiki, "Manual control").
+- `setWpuSetting()` used firmware label ids as setting indexes. The index differs per WPU firmware table, so other settings could be written. It now resolves the index by label (`findSettingIndex()`) and writes nothing without an exact match. **Anyone who used the `wpu_set_setting` card should check the heat pump settings.**
+
 ### Changed
 - Engineering documentation moved from `specs/` to `docs/`; `specs/` is now reserved for Spec Kit feature specs.
 - Removed the migrated root copies `ARCHITECTURE.md`, `API.md`, `QUICK_REFERENCE.md` and `REFACTORING_SUMMARY.md`.

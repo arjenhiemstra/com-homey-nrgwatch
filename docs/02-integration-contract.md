@@ -325,6 +325,27 @@ GET /api.html?get=ithostatus[&username=<u>&password=<p>]
 
 ---
 
+### WPU manual control (4030)
+
+`POST /api/v2/wpu/manual_control` with `{ index, datatype, value, checked }`. Indexes are fixed, from the module wiki page "Itho WPU Heat pump support":
+
+| Index | Function | Value |
+|---|---|---|
+| 15 | Low tariff (boost) | 0 / 1 |
+| 20 | Source pump speed | 0–100 |
+| 30 | Total heat demand | 0–100 |
+| 31 | Electric element | 0 / 1 |
+| 33 | CH heating release | 0 / 1 |
+| 34 | Cooling release | 0 / 1 |
+| 36 | DHW mode | 0 Eco, 2 Comfort, 3 Blocked |
+| 37 | Reset all faults | 1 |
+
+### WPU settings
+
+Setting indexes are **not** fixed: they differ per heat pump firmware version. Never write an index without first reading `GET /api/v2/settings?index=N` and comparing `data.label`. `PUT` also requires the settings API enabled and the index listed under "Activate settings indexes" on the module.
+
+---
+
 ## 3. Authentication & Authorisation
 
 | Aspect | Detail | Source |

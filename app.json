@@ -2575,8 +2575,8 @@
           "ko": "[[setting]]을(를) [[value]](으)로 설정"
         },
         "hint": {
-          "en": "Experimental. Writes a setting on the Itho unit; the device rejects values outside the setting's range. Requires REST API v2 and the settings API enabled on the Itho WiFi add-on.",
-          "nl": "Experimenteel. Schrijft een instelling op de Itho-unit; waarden buiten het bereik van de instelling worden geweigerd. Vereist REST API v2 en de instellingen-API ingeschakeld op de Itho WiFi add-on."
+          "en": "Experimental. Writes a setting on the Itho unit; the device rejects values outside the setting's range. Requires REST API v2 and the settings API enabled on the Itho WiFi add-on. The setting index must also be listed under \"Activate settings indexes\" on the add-on.",
+          "nl": "Experimenteel. Schrijft een instelling op de Itho-unit; waarden buiten het bereik van de instelling worden geweigerd. Vereist REST API v2 en de instellingen-API ingeschakeld op de Itho WiFi add-on. De index van de instelling moet ook op de module onder \"Activate settings indexes\" staan."
         },
         "args": [
           {

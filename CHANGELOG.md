@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- WPU: "Set CH heating release" and "Set cooling release" used the wrong manual control index. The cooling release card switched CH heating
+- WPU: "Set WPU setting" could write a different setting than the one chosen, depending on the heat pump firmware. The app now checks the setting's name on your unit before writing. **If you used this card before, please check the settings of your heat pump.**
+
 ## [1.4.0] - 2026-11-05
 
 ### Added

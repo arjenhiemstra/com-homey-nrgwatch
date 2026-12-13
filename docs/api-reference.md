@@ -180,6 +180,22 @@ Returns `data.ota`:
 
 ---
 
+#### `async findSettingIndex(setting)` → `Promise<number>`
+
+Looks up the index of a `WPU_SETTINGS` key on the connected unit: `GET /api/v2/settings?index=N` for each candidate index until `data.label` equals the expected label. A found index is cached and re-checked on every call. `setSettings()` clears the cache.
+
+**Throws**: `Error` if the key is unknown or no candidate has the expected label.
+
+---
+
+#### `async setWpuSetting(setting, value)` → `Promise<boolean>`
+
+`PUT /api/v2/settings` with `{ index, value }`, using the index from `findSettingIndex()`. Requires the settings API and the index listed under "Activate settings indexes" on the module.
+
+**Throws**: `Error` if the value is not a number, the setting is not found (nothing is written) or the module rejects the write.
+
+---
+
 ### Private Methods
 
 | Method | Description |
