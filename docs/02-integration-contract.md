@@ -233,7 +233,7 @@ Only available within **2 minutes** after power cycling the Itho unit (firmware 
 
 ## 2b. REST API v2 (firmware 3.0.0+)
 
-Introduced in firmware 3.0.0-beta1. Uses dedicated REST routes with consistent JSend response envelope. Full specification in `specs/openapi.json`.
+Introduced in firmware 3.0.0-beta1. Uses dedicated REST routes with consistent JSend response envelope. Full specification in `docs/openapi.json`.
 
 ### Base path
 

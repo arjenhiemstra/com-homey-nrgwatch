@@ -17,7 +17,7 @@ references:
 
 # Source Inventory
 
-Complete file inventory of all sources analysed to produce the `./specs/` documentation suite.
+Complete file inventory of all sources analysed to produce the `./docs/` documentation suite.
 
 ---
 
@@ -32,13 +32,13 @@ Complete file inventory of all sources analysed to produce the `./specs/` docume
 | `package.json` | 19 | npm metadata, deps (`ws`, `homey-log`), devDeps | `04-configuration.md` |
 | `.eslintrc.json` | — | ESLint config (`eslint-config-athom`) | `07-coding-standards.md` |
 | `tsconfig.json` | — | TypeScript config (types only, source is plain JS) | `07-coding-standards.md` |
-| `ARCHITECTURE.md` | 440 | Technical architecture (migrated) | `specs/00-architecture.md` |
-| `API.md` | 673 | API reference for lib classes (migrated) | `specs/api-reference.md` |
-| `CHANGELOG.md` | 84 | Version history (migrated) | `specs/CHANGELOG.md` |
-| `QUICK_REFERENCE.md` | 328 | Developer quick reference (migrated) | `specs/07-coding-standards.md` |
-| `REFACTORING_SUMMARY.md` | 315 | Historical refactoring record (migrated) | `specs/decisions/ADR-000-initial-refactoring.md` |
-| `README.md` | 192 | User-facing guide — **stays at root** | `specs/README.md` (summary only) |
-| `CONTRIBUTING.md` | 50 | Generic Athom contribution guide — **stays at root** | referenced from `specs/README.md` |
+| `ARCHITECTURE.md` | 440 | Technical architecture (migrated, removed) | `docs/00-architecture.md` |
+| `API.md` | 673 | API reference for lib classes (migrated, removed) | `docs/api-reference.md` |
+| `CHANGELOG.md` | 84 | Version history (migrated) | `docs/CHANGELOG.md` |
+| `QUICK_REFERENCE.md` | 328 | Developer quick reference (migrated, removed) | `docs/07-coding-standards.md` |
+| `REFACTORING_SUMMARY.md` | 315 | Historical refactoring record (migrated, removed) | `docs/decisions/ADR-000-initial-refactoring.md` |
+| `README.md` | 192 | User-facing guide — **stays at root** | `docs/README.md` (summary only) |
+| `CONTRIBUTING.md` | 50 | Generic Athom contribution guide — **stays at root** | referenced from `docs/README.md` |
 | `CODE_OF_CONDUCT.md` | — | Generic code of conduct — **stays at root** | — |
 | `README.txt` | — | Plain-text copy of README — **candidate for removal** | `10-open-questions.md` |
 

@@ -1,6 +1,6 @@
 # Changelog
 
-> 📋 **The full engineering changelog is maintained at [`./specs/CHANGELOG.md`](./specs/CHANGELOG.md).**
+> 📋 **The full engineering changelog is maintained at [`./docs/CHANGELOG.md`](./docs/CHANGELOG.md).**
 > This file contains the user-facing summary for the Homey App Store.
 
 All notable changes to this project will be documented in this file.

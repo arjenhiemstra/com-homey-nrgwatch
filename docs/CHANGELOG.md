@@ -5,11 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> This file is the engineering changelog maintained in `./specs/`. The user-facing changelog is at the root [`../CHANGELOG.md`](../CHANGELOG.md).
+> This file is the engineering changelog maintained in `./docs/`. The user-facing changelog is at the root [`../CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
 ## [Unreleased]
+
+### Changed
+- Engineering documentation moved from `specs/` to `docs/`; `specs/` is now reserved for Spec Kit feature specs.
+- Removed the migrated root copies `ARCHITECTURE.md`, `API.md`, `QUICK_REFERENCE.md` and `REFACTORING_SUMMARY.md`.
 
 ### Planned
 - Full WebSocket support for real-time capability updates
@@ -31,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.0] — 2026-07-11
 
 ### Changed
-- `specs/openapi.json` updated to IthoWifi firmware spec **3.2.0** (was 3.0.0-beta1). Only new endpoint: `GET/POST /api/v2/ota`.
+- `docs/openapi.json` updated to IthoWifi firmware spec **3.2.0** (was 3.0.0-beta1). Only new endpoint: `GET/POST /api/v2/ota`.
 - `setFanSpeed()` documented as mode-aware since firmware 3.1.4 (`percentage`/`fandemand` work in both directions on RF/auto units).
 
 ### Added

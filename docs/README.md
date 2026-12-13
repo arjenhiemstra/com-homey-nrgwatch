@@ -16,8 +16,9 @@ references:
 
 # Project Specifications — NRGWatch for Homey
 
-This folder contains living engineering documentation for the **NRGWatch Homey app** (`nl.monkeysoft.nrgwatch`) and its integration with the **NRG.Watch WiFi module** (Itho Daalderop ESP32 firmware in `.ai/ithowifi/`).
+This `docs/` folder contains living engineering documentation for the **NRGWatch Homey app** (`nl.monkeysoft.nrgwatch`) and its integration with the **NRG.Watch WiFi module** (Itho Daalderop ESP32 firmware in `.ai/ithowifi/`).
 
+> **Feature specs** (Spec Kit) live in `../specs/`; project principles in [`../.specify/memory/constitution.md`](../.specify/memory/constitution.md).  
 > **User-facing documentation** lives at [`../README.md`](../README.md).  
 > **Contribution guidelines** live at [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 

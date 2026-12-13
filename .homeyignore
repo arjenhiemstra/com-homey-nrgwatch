@@ -4,6 +4,10 @@
 .ai
 .eslintrc.json
 specs
+docs
+.specify
+.claude
+CLAUDE.md
 tsconfig.json
 README.md
 API.md

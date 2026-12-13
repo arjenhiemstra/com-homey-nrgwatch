@@ -18,7 +18,7 @@ references:
 
 # Coding Standards
 
-> Migrated and enriched from root `QUICK_REFERENCE.md`.
+> Migrated and enriched from the former root `QUICK_REFERENCE.md`.
 
 ---
 
@@ -87,7 +87,8 @@ com-homey-nrgwatch/
 │   └── virtual-remote-modus.js     # VirtualRemoteModes — fan mode enum
 ├── locales/
 │   └── *.json                      # Translation strings
-├── specs/                          # Engineering documentation (this folder)
+├── docs/                           # Engineering documentation (this folder)
+├── specs/                          # Feature specs (Spec Kit)
 └── assets/
     └── capability_icons/
 ```
@@ -311,7 +312,30 @@ this.setCapabilityValue('new_cap', status.field).catch(this.error);
 
 ---
 
-## 13. Pre-commit Checklist
+## 13. How to Add a New API Method
+
+Add it to `lib/nrgwatch-api.js`. Put new routes in `static ENDPOINTS` and new command names in `static COMMANDS`.
+
+```javascript
+/**
+ * Description of what the method does.
+ * @returns {Promise<Object>} Parsed response data
+ * @throws {Error} When the request fails
+ */
+async newMethod() {
+  try {
+    const response = await this.webclient.get(NRGWatchApi.ENDPOINTS.V2_STATUS);
+    return JSON.parse(response).data;
+  } catch (error) {
+    this.homey?.error('Failed to do thing:', error.message);
+    throw error;
+  }
+}
+```
+
+---
+
+## 14. Pre-commit Checklist
 
 - [ ] `npm run lint` — zero errors
 - [ ] All new methods have JSDoc
