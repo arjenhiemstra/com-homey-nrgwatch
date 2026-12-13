@@ -1,0 +1,185 @@
+{
+  "name": {
+    "en": "NRG.Watch Itho DemandFlow Wifi"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "class": "fan",
+  "capabilities": [
+    "fan_mode",
+    "measure_string.last_command",
+    "measure_string.df_status",
+    "measure_co2",
+    "measure_number.exhaust_fan",
+    "measure_number.valve_position",
+    "measure_number.airflow",
+    "measure_humidity",
+    "measure_string.firmware_version"
+  ],
+  "pair": [
+    {
+      "id": "loading",
+      "template": "loading"
+    },
+    {
+      "id": "set_ip"
+    },
+    {
+      "id": "get_data",
+      "template": "loading",
+      "options": {
+        "text": {
+          "en": "Searching for devices",
+          "nl": "Zoeken naar apparaten",
+          "de": "Suche nach Geräten",
+          "fr": "Recherche d'appareils",
+          "it": "Ricerca dispositivi",
+          "sv": "Söker efter enheter",
+          "no": "Søker etter enheter",
+          "es": "Buscando dispositivos",
+          "da": "Søger efter enheder",
+          "ru": "Поиск устройств",
+          "pl": "Wyszukiwanie urządzeń",
+          "ko": "기기 검색 중"
+        }
+      }
+    },
+    {
+      "id": "set_settings"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    },
+    {
+      "id": "done",
+      "template": "done"
+    }
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "capabilitiesOptions": {
+    "fan_mode": {
+      "values": []
+    },
+    "measure_string.last_command": {
+      "title": {
+        "en": "Last command",
+        "nl": "Laatste commando",
+        "de": "Letzter Befehl",
+        "fr": "Dernière commande",
+        "it": "Ultimo comando",
+        "sv": "Senaste kommando",
+        "no": "Siste kommando",
+        "es": "Último comando",
+        "da": "Seneste kommando",
+        "ru": "Последняя команда",
+        "pl": "Ostatnie polecenie",
+        "ko": "마지막 명령"
+      }
+    },
+    "measure_string.df_status": {
+      "title": {
+        "en": "Operating status",
+        "nl": "Bedrijfsstatus",
+        "de": "Betriebsstatus",
+        "fr": "État de fonctionnement",
+        "it": "Stato di funzionamento",
+        "sv": "Driftstatus",
+        "no": "Driftsstatus",
+        "es": "Estado de funcionamiento",
+        "da": "Driftsstatus",
+        "ru": "Рабочее состояние",
+        "pl": "Stan pracy",
+        "ko": "작동 상태"
+      }
+    },
+    "measure_number.exhaust_fan": {
+      "title": {
+        "en": "Exhaust fan",
+        "nl": "Afvoerventilator",
+        "de": "Abluftventilator",
+        "fr": "Ventilateur d'extraction",
+        "it": "Ventilatore di estrazione",
+        "sv": "Frånluftsfläkt",
+        "no": "Avtrekksvifte",
+        "es": "Ventilador de extracción",
+        "da": "Udsugningsventilator",
+        "ru": "Вытяжной вентилятор",
+        "pl": "Wentylator wyciągowy",
+        "ko": "배기 팬"
+      },
+      "units": {
+        "en": "%"
+      }
+    },
+    "measure_number.valve_position": {
+      "title": {
+        "en": "Valve position",
+        "nl": "Klepstand",
+        "de": "Klappenstellung",
+        "fr": "Position de la vanne",
+        "it": "Posizione valvola",
+        "sv": "Ventilläge",
+        "no": "Ventilposisjon",
+        "es": "Posición de la válvula",
+        "da": "Ventilposition",
+        "ru": "Положение клапана",
+        "pl": "Położenie zaworu",
+        "ko": "밸브 위치"
+      },
+      "units": {
+        "en": "%"
+      }
+    },
+    "measure_number.airflow": {
+      "title": {
+        "en": "Airflow",
+        "nl": "Luchtdebiet",
+        "de": "Luftstrom",
+        "fr": "Débit d'air",
+        "it": "Flusso d'aria",
+        "sv": "Luftflöde",
+        "no": "Luftstrøm",
+        "es": "Caudal de aire",
+        "da": "Luftstrøm",
+        "ru": "Расход воздуха",
+        "pl": "Przepływ powietrza",
+        "ko": "풍량"
+      },
+      "units": {
+        "en": "m³/h"
+      }
+    },
+    "measure_string.firmware_version": {
+      "title": {
+        "en": "Firmware version",
+        "nl": "Firmwareversie",
+        "de": "Firmware-Version",
+        "fr": "Version du firmware",
+        "it": "Versione firmware",
+        "sv": "Firmwareversion",
+        "no": "Firmwareversjon",
+        "es": "Versión de firmware",
+        "da": "Firmwareversion",
+        "ru": "Версия прошивки",
+        "pl": "Wersja firmware",
+        "ko": "펌웨어 버전"
+      }
+    }
+  }
+}

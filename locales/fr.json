@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Utilisez une télécommande virtuelle connectée en I2C. Laissez désactivé pour les unités RF uniquement.",
     "virtualRemoteType": "Type de télécommande virtuelle",
     "virtualRemoteIndex": "Index de la télécommande virtuelle",
-    "refreshInterval": "Intervalle de rafraîchissement (secondes)"
+    "refreshInterval": "Intervalle de rafraîchissement (secondes)",
+    "not_demandflow": "Le module n'est pas relié à une DemandFlow ou QualityFlow."
   },
   "errors": {
     "device_unreachable": "L'appareil n'est pas joignable. Vérifiez l'adresse IP et la connexion réseau.",
     "api_v2_required": "Le mode boost nécessite l'API REST v2 (firmware 3.0.0 ou plus récent)."
+  },
+  "demandflow": {
+    "zone": "Zone",
+    "fault": "défaut",
+    "not_a_remote": "Cet appareil affiche seulement des valeurs. Utilisez une télécommande de la DemandFlow pour la commander."
   }
 }

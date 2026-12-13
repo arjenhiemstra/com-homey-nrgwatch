@@ -734,6 +734,113 @@
         ]
       },
       {
+        "id": "df_device_offline",
+        "title": {
+          "en": "Device went offline",
+          "nl": "Apparaat is offline gegaan",
+          "de": "Gerät ist offline gegangen",
+          "fr": "L'appareil est hors ligne",
+          "it": "Il dispositivo è andato offline",
+          "sv": "Enheten gikk offline",
+          "no": "Enheten gikk frakoblet",
+          "es": "El dispositivo se desconectó",
+          "da": "Enheden gik offline",
+          "ru": "Устройство ушло в оффлайн",
+          "pl": "Urządzenie przeszło w tryb offline",
+          "ko": "장치가 오프라인 상태가 되었습니다"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-demandflow-wifi"
+          }
+        ]
+      },
+      {
+        "id": "df_device_online",
+        "title": {
+          "en": "Device came back online",
+          "nl": "Apparaat is weer online",
+          "de": "Gerät ist wieder online",
+          "fr": "L'appareil est de nouveau en ligne",
+          "it": "Il dispositivo è di nuovo online",
+          "sv": "Enheten är online igen",
+          "no": "Enheten er tilkoblet igjen",
+          "es": "El dispositivo volvió en línea",
+          "da": "Enheden er online igen",
+          "ru": "Устройство снова в сети",
+          "pl": "Urządzenie wróciło do trybu online",
+          "ko": "장치가 다시 온라인 상태가 되었습니다"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-demandflow-wifi"
+          }
+        ]
+      },
+      {
+        "id": "df_fan_mode_changed",
+        "title": {
+          "en": "The fan mode has changed",
+          "nl": "De ventilatiemodus is gewijzigd",
+          "de": "Der Lüftungsmodus hat sich geändert",
+          "fr": "Le mode de ventilation a changé",
+          "it": "La modalità ventilazione è cambiata",
+          "sv": "Fläktläget har ändrats",
+          "no": "Vifteinnstillingen er endret",
+          "es": "El modo de ventilación ha cambiado",
+          "da": "Ventilatortilstanden er ændret",
+          "ru": "Режим вентилятора изменён",
+          "pl": "Tryb wentylatora zmieniony",
+          "ko": "팬 모드가 변경되었습니다"
+        },
+        "titleFormatted": {
+          "en": "The fan mode has changed to [[mode]]",
+          "nl": "De ventilatiemodus is gewijzigd naar [[mode]]",
+          "de": "Der Lüftungsmodus hat sich auf [[mode]] geändert",
+          "fr": "Le mode de ventilation a changé à [[mode]]",
+          "it": "La modalità ventilazione è cambiata a [[mode]]",
+          "sv": "Fläktläget har ändrats till [[mode]]",
+          "no": "Vifteinnstillingen er endret til [[mode]]",
+          "es": "El modo de ventilación ha cambiado a [[mode]]",
+          "da": "Ventilatortilstanden er ændret til [[mode]]",
+          "ru": "Режим вентилятора изменён на [[mode]]",
+          "pl": "Tryb wentylatora zmieniony na [[mode]]",
+          "ko": "팬 모드가 [[mode]]로 변경되었습니다"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode",
+              "it": "Modalità",
+              "sv": "Läge",
+              "no": "Innstilling",
+              "es": "Modo",
+              "da": "Tilstand",
+              "ru": "Режим",
+              "pl": "Tryb",
+              "ko": "모드"
+            },
+            "example": "low"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-demandflow-wifi"
+          }
+        ]
+      },
+      {
         "id": "wpu_device_offline",
         "title": {
           "en": "Device went offline",
@@ -1715,6 +1822,62 @@
             "min": 0,
             "max": 1,
             "step": 0.01
+          }
+        ]
+      },
+      {
+        "id": "df_set_fan_mode",
+        "title": {
+          "en": "Set fan mode",
+          "nl": "Stel ventilatiemodus in",
+          "de": "Lüftungsmodus einstellen",
+          "fr": "Définir le mode de ventilation",
+          "it": "Imposta modalità ventilazione",
+          "sv": "Ställ in fläktläge",
+          "no": "Angi vifteinnstilling",
+          "es": "Establecer modo de ventilación",
+          "da": "Indstil ventilatortilstand",
+          "ru": "Установить режим вентилятора",
+          "pl": "Ustaw tryb wentylatora",
+          "ko": "팬 모드 설정"
+        },
+        "titleFormatted": {
+          "en": "Set fan mode to [[mode]]",
+          "nl": "Stel ventilatiemodus in op [[mode]]",
+          "de": "Lüftungsmodus auf [[mode]] einstellen",
+          "fr": "Définir le mode de ventilation à [[mode]]",
+          "it": "Imposta modalità ventilazione su [[mode]]",
+          "sv": "Ställ in fläktläge till [[mode]]",
+          "no": "Angi vifteinnstilling til [[mode]]",
+          "es": "Establecer modo de ventilación a [[mode]]",
+          "da": "Indstil ventilatortilstand til [[mode]]",
+          "ru": "Установить режим вентилятора на [[mode]]",
+          "pl": "Ustaw tryb wentylatora na [[mode]]",
+          "ko": "팬 모드를 [[mode]]로 설정"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-demandflow-wifi"
+          },
+          {
+            "name": "mode",
+            "type": "autocomplete",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "de": "Modus",
+              "fr": "Mode",
+              "it": "Modalità",
+              "sv": "Läge",
+              "no": "Innstilling",
+              "es": "Modo",
+              "da": "Tilstand",
+              "ru": "Режим",
+              "pl": "Tryb",
+              "ko": "모드"
+            }
           }
         ]
       },
@@ -3941,6 +4104,381 @@
                   }
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "NRG.Watch Itho DemandFlow Wifi"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "class": "fan",
+      "capabilities": [
+        "fan_mode",
+        "measure_string.last_command",
+        "measure_string.df_status",
+        "measure_co2",
+        "measure_number.exhaust_fan",
+        "measure_number.valve_position",
+        "measure_number.airflow",
+        "measure_humidity",
+        "measure_string.firmware_version"
+      ],
+      "pair": [
+        {
+          "id": "loading",
+          "template": "loading"
+        },
+        {
+          "id": "set_ip"
+        },
+        {
+          "id": "get_data",
+          "template": "loading",
+          "options": {
+            "text": {
+              "en": "Searching for devices",
+              "nl": "Zoeken naar apparaten",
+              "de": "Suche nach Geräten",
+              "fr": "Recherche d'appareils",
+              "it": "Ricerca dispositivi",
+              "sv": "Söker efter enheter",
+              "no": "Søker etter enheter",
+              "es": "Buscando dispositivos",
+              "da": "Søger efter enheder",
+              "ru": "Поиск устройств",
+              "pl": "Wyszukiwanie urządzeń",
+              "ko": "기기 검색 중"
+            }
+          }
+        },
+        {
+          "id": "set_settings"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "images": {
+        "small": "/drivers/itho-demandflow-wifi/assets/images/small.png",
+        "large": "/drivers/itho-demandflow-wifi/assets/images/large.png",
+        "xlarge": "/drivers/itho-demandflow-wifi/assets/images/xlarge.png"
+      },
+      "capabilitiesOptions": {
+        "fan_mode": {
+          "values": []
+        },
+        "measure_string.last_command": {
+          "title": {
+            "en": "Last command",
+            "nl": "Laatste commando",
+            "de": "Letzter Befehl",
+            "fr": "Dernière commande",
+            "it": "Ultimo comando",
+            "sv": "Senaste kommando",
+            "no": "Siste kommando",
+            "es": "Último comando",
+            "da": "Seneste kommando",
+            "ru": "Последняя команда",
+            "pl": "Ostatnie polecenie",
+            "ko": "마지막 명령"
+          }
+        },
+        "measure_string.df_status": {
+          "title": {
+            "en": "Operating status",
+            "nl": "Bedrijfsstatus",
+            "de": "Betriebsstatus",
+            "fr": "État de fonctionnement",
+            "it": "Stato di funzionamento",
+            "sv": "Driftstatus",
+            "no": "Driftsstatus",
+            "es": "Estado de funcionamiento",
+            "da": "Driftsstatus",
+            "ru": "Рабочее состояние",
+            "pl": "Stan pracy",
+            "ko": "작동 상태"
+          }
+        },
+        "measure_number.exhaust_fan": {
+          "title": {
+            "en": "Exhaust fan",
+            "nl": "Afvoerventilator",
+            "de": "Abluftventilator",
+            "fr": "Ventilateur d'extraction",
+            "it": "Ventilatore di estrazione",
+            "sv": "Frånluftsfläkt",
+            "no": "Avtrekksvifte",
+            "es": "Ventilador de extracción",
+            "da": "Udsugningsventilator",
+            "ru": "Вытяжной вентилятор",
+            "pl": "Wentylator wyciągowy",
+            "ko": "배기 팬"
+          },
+          "units": {
+            "en": "%"
+          }
+        },
+        "measure_number.valve_position": {
+          "title": {
+            "en": "Valve position",
+            "nl": "Klepstand",
+            "de": "Klappenstellung",
+            "fr": "Position de la vanne",
+            "it": "Posizione valvola",
+            "sv": "Ventilläge",
+            "no": "Ventilposisjon",
+            "es": "Posición de la válvula",
+            "da": "Ventilposition",
+            "ru": "Положение клапана",
+            "pl": "Położenie zaworu",
+            "ko": "밸브 위치"
+          },
+          "units": {
+            "en": "%"
+          }
+        },
+        "measure_number.airflow": {
+          "title": {
+            "en": "Airflow",
+            "nl": "Luchtdebiet",
+            "de": "Luftstrom",
+            "fr": "Débit d'air",
+            "it": "Flusso d'aria",
+            "sv": "Luftflöde",
+            "no": "Luftstrøm",
+            "es": "Caudal de aire",
+            "da": "Luftstrøm",
+            "ru": "Расход воздуха",
+            "pl": "Przepływ powietrza",
+            "ko": "풍량"
+          },
+          "units": {
+            "en": "m³/h"
+          }
+        },
+        "measure_string.firmware_version": {
+          "title": {
+            "en": "Firmware version",
+            "nl": "Firmwareversie",
+            "de": "Firmware-Version",
+            "fr": "Version du firmware",
+            "it": "Versione firmware",
+            "sv": "Firmwareversion",
+            "no": "Firmwareversjon",
+            "es": "Versión de firmware",
+            "da": "Firmwareversion",
+            "ru": "Версия прошивки",
+            "pl": "Wersja firmware",
+            "ko": "펌웨어 버전"
+          }
+        }
+      },
+      "id": "itho-demandflow-wifi",
+      "settings": [
+        {
+          "type": "text",
+          "label": {
+            "en": "IP Address or Hostname",
+            "nl": "IP Adres of Hostnaam",
+            "da": "IP-adresse eller værtsnavn",
+            "de": "IP-Adresse oder Hostname",
+            "es": "Dirección IP o nombre de host",
+            "fr": "Adresse IP ou nom d'hôte",
+            "it": "Indirizzo IP o nome host",
+            "ko": "IP 주소 또는 호스트명",
+            "no": "IP-adresse eller vertsnavn",
+            "pl": "Adres IP lub nazwa hosta",
+            "ru": "IP-адрес или имя хоста",
+            "sv": "IP-adress eller värdnamn"
+          },
+          "id": "host",
+          "placeholder": {
+            "en": "http://nrg.local",
+            "nl": "http://nrg.local",
+            "da": "http://nrg.local",
+            "de": "http://nrg.local",
+            "es": "http://nrg.local",
+            "fr": "http://nrg.local",
+            "it": "http://nrg.local",
+            "ko": "http://nrg.local",
+            "no": "http://nrg.local",
+            "pl": "http://nrg.local",
+            "ru": "http://nrg.local",
+            "sv": "http://nrg.local"
+          }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Authentication",
+            "nl": "Authenticatie",
+            "da": "Godkendelse",
+            "de": "Authentifizierung",
+            "es": "Autenticación",
+            "fr": "Authentification",
+            "it": "Autenticazione",
+            "ko": "인증",
+            "no": "Autentisering",
+            "pl": "Uwierzytelnianie",
+            "ru": "Аутентификация",
+            "sv": "Autentisering"
+          },
+          "children": [
+            {
+              "id": "isAuthenticated",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Does the API require authentication?",
+                "nl": "Heeft de API authenticatie nodig?",
+                "da": "Kræver API'en godkendelse?",
+                "de": "Benötigt die API eine Authentifizierung?",
+                "es": "¿La API requiere autenticación?",
+                "fr": "L'API nécessite-t-elle une authentification ?",
+                "it": "L'API richiede autenticazione?",
+                "ko": "API에 인증이 필요합니까?",
+                "no": "Krever API-autentisering?",
+                "pl": "Czy API wymaga uwierzytelnienia?",
+                "ru": "Требуется ли аутентификация для API?",
+                "sv": "Kräver API:et autentisering?"
+              },
+              "hint": {
+                "en": "Enable this only when authentication is enabled on the device.",
+                "nl": "Schakel dit in alleen wanneer authenticatie is ingeschakeld op het apparaat.",
+                "da": "Aktivér kun dette, når godkendelse er aktiveret på enheden.",
+                "de": "Aktivieren Sie dies nur, wenn die Authentifizierung auf dem Gerät aktiviert ist.",
+                "es": "Actívelo solo cuando la autenticación esté habilitada en el dispositivo.",
+                "fr": "Activez ceci uniquement lorsque l'authentification est activée sur l'appareil.",
+                "it": "Abilita solo quando l'autenticazione è attivata sul dispositivo.",
+                "ko": "장치에서 인증이 활성화된 경우에만 활성화하세요.",
+                "no": "Aktiver kun dette når autentisering er aktivert på enheten.",
+                "pl": "Włącz tylko wtedy, gdy uwierzytelnianie jest włączone na urządzeniu.",
+                "ru": "Включайте это только если на устройстве включена аутентификация.",
+                "sv": "Aktivera detta endast när autentisering är aktiverat på enheten."
+              }
+            },
+            {
+              "type": "text",
+              "label": {
+                "en": "Username",
+                "nl": "Gebruikersnaam",
+                "da": "Brugernavn",
+                "de": "Benutzername",
+                "es": "Nombre de usuario",
+                "fr": "Nom d'utilisateur",
+                "it": "Nome utente",
+                "ko": "사용자 이름",
+                "no": "Brukernavn",
+                "pl": "Nazwa użytkownika",
+                "ru": "Имя пользователя",
+                "sv": "Användarnamn"
+              },
+              "id": "username",
+              "placeholder": {
+                "en": "your-username",
+                "nl": "jouw-gebruikersnaam",
+                "da": "dit-brugernavn",
+                "de": "Ihr-Benutzername",
+                "es": "tu-nombredeusuario",
+                "fr": "votre-nomutilisateur",
+                "it": "tuo-nomeutente",
+                "ko": "사용자이름",
+                "no": "ditt-brukernavn",
+                "pl": "twoja-nazwa-uzytkownika",
+                "ru": "ваше-имя-пользователя",
+                "sv": "ditt-användarnamn"
+              }
+            },
+            {
+              "type": "password",
+              "label": {
+                "en": "Password",
+                "nl": "Wachtwoord",
+                "da": "Adgangskode",
+                "de": "Passwort",
+                "es": "Contraseña",
+                "fr": "Mot de passe",
+                "it": "Password",
+                "ko": "비밀번호",
+                "no": "Passord",
+                "pl": "Hasło",
+                "ru": "Пароль",
+                "sv": "Lösenord"
+              },
+              "id": "password",
+              "placeholder": {
+                "en": "your-password",
+                "nl": "jouw-wachtwoord",
+                "da": "din-adgangskode",
+                "de": "Ihr-Passwort",
+                "es": "tu-contraseña",
+                "fr": "votre-motdepasse",
+                "it": "tua-password",
+                "ko": "비밀번호",
+                "no": "ditt-passord",
+                "pl": "twoje-haslo",
+                "ru": "ваш-пароль",
+                "sv": "ditt-lösenord"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device Options",
+            "nl": "Apparaat Opties",
+            "da": "Enhedsindstillinger",
+            "de": "Geräteoptionen",
+            "es": "Opciones de dispositivo",
+            "fr": "Options de l'appareil",
+            "it": "Opzioni dispositivo",
+            "ko": "장치 옵션",
+            "no": "Enhetsalternativer",
+            "pl": "Opcje urządzenia",
+            "ru": "Параметры устройства",
+            "sv": "Enhetsalternativ"
+          },
+          "children": [
+            {
+              "id": "refreshInterval",
+              "type": "number",
+              "value": 15,
+              "min": 5,
+              "label": {
+                "en": "Refresh Interval (seconds)",
+                "nl": "Verversingsinterval (seconden)",
+                "da": "Opdateringsinterval (sekunder)",
+                "de": "Aktualisierungsintervall (Sekunden)",
+                "es": "Intervalo de actualización (segundos)",
+                "fr": "Intervalle de rafraîchissement (secondes)",
+                "it": "Intervallo di aggiornamento (secondi)",
+                "ko": "새로고침 간격(초)",
+                "no": "Oppdateringsintervall (sekunder)",
+                "pl": "Interwał odświeżania (sekundy)",
+                "ru": "Интервал обновления (секунды)",
+                "sv": "Uppdateringsintervall (sekunder)"
+              }
             }
           ]
         }
@@ -6489,6 +7027,25 @@
   },
   "discovery": {
     "itho-cve-wifi": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{host}}",
+      "conditions": [
+        [
+          {
+            "field": "host",
+            "match": {
+              "type": "regex",
+              "value": "nrg-itho-[a-z0-9][a-z0-9][a-z0-9][a-z0-9].local"
+            }
+          }
+        ]
+      ]
+    },
+    "itho-demandflow-wifi": {
       "type": "mdns-sd",
       "mdns-sd": {
         "name": "http",

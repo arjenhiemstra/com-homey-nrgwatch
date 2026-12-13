@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Use un mando virtual conectado por I2C. Déjelo desactivado para unidades que solo usan RF.",
     "virtualRemoteType": "Tipo de mando virtual",
     "virtualRemoteIndex": "Índice del mando virtual",
-    "refreshInterval": "Intervalo de actualización (segundos)"
+    "refreshInterval": "Intervalo de actualización (segundos)",
+    "not_demandflow": "El módulo no está conectado a un DemandFlow o QualityFlow."
   },
   "errors": {
     "device_unreachable": "El dispositivo no es accesible. Compruebe la dirección IP y la conexión de red.",
     "api_v2_required": "El modo boost requiere la API REST v2 (firmware 3.0.0 o posterior)."
+  },
+  "demandflow": {
+    "zone": "Zona",
+    "fault": "fallo",
+    "not_a_remote": "Este dispositivo solo muestra valores. Usa un mando del DemandFlow para controlarlo."
   }
 }

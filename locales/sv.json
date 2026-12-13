@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Använd en virtuell fjärrkontroll via I2C. Lämna inaktiverad för enheter som endast använder RF.",
     "virtualRemoteType": "Typ av virtuell fjärrkontroll",
     "virtualRemoteIndex": "Index för virtuell fjärrkontroll",
-    "refreshInterval": "Uppdateringsintervall (sekunder)"
+    "refreshInterval": "Uppdateringsintervall (sekunder)",
+    "not_demandflow": "Modulen är inte ansluten till en DemandFlow eller QualityFlow."
   },
   "errors": {
     "device_unreachable": "Enheten är inte nåbar. Kontrollera IP-adressen och nätverksanslutningen.",
     "api_v2_required": "Boostläge kräver REST API v2 (firmware 3.0.0 eller senare)."
+  },
+  "demandflow": {
+    "zone": "Zon",
+    "fault": "fel",
+    "not_a_remote": "Den här enheten visar bara värden. Använd en fjärrkontroll till DemandFlow för att styra den."
   }
 }

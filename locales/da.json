@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Brug en virtuel fjernbetjening via I2C. Lad den være deaktiveret for enheder, der kun bruger RF.",
     "virtualRemoteType": "Type virtuel fjernbetjening",
     "virtualRemoteIndex": "Indeks for virtuel fjernbetjening",
-    "refreshInterval": "Opdateringsinterval (sekunder)"
+    "refreshInterval": "Opdateringsinterval (sekunder)",
+    "not_demandflow": "Modulet er ikke tilsluttet en DemandFlow eller QualityFlow."
   },
   "errors": {
     "device_unreachable": "Enheden er ikke tilgængelig. Kontroller IP-adressen og netværksforbindelsen.",
     "api_v2_required": "Boost-tilstand kræver REST API v2 (firmware 3.0.0 eller nyere)."
+  },
+  "demandflow": {
+    "zone": "Zone",
+    "fault": "fejl",
+    "not_a_remote": "Denne enhed viser kun værdier. Brug en fjernbetjening til DemandFlow for at styre den."
   }
 }

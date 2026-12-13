@@ -8,6 +8,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- DemandFlow / QualityFlow: new device type. The unit (status, plenum CO2, exhaust fan), a fan device per remote with the presets of that remote, and per room a zone device with CO2, valve position, airflow and humidity (zones need module firmware 3.4.0-beta3 or newer)
+
 ## [1.4.1] - 2026-12-13 
 
 ### Fixed

@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Gebruik een virtuele afstandsbediening via I2C. Laat uitgeschakeld voor apparaten die alleen RF ondersteunen.",
     "virtualRemoteType": "Type virtuele afstandsbediening",
     "virtualRemoteIndex": "Index virtuele afstandsbediening",
-    "refreshInterval": "Verversinterval (seconden)"
+    "refreshInterval": "Verversinterval (seconden)",
+    "not_demandflow": "De module is niet verbonden met een DemandFlow of QualityFlow."
   },
   "errors": {
     "device_unreachable": "Apparaat is niet bereikbaar. Controleer het IP-adres en de netwerkverbinding.",
     "api_v2_required": "Boostmodus vereist REST API v2 (firmware 3.0.0 of nieuwer)."
+  },
+  "demandflow": {
+    "zone": "Zone",
+    "fault": "storing",
+    "not_a_remote": "Dit apparaat toont alleen waarden. Gebruik een afstandsbediening van de DemandFlow om te bedienen."
   }
 }

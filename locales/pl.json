@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Użyj wirtualnego pilota podłączonego przez I2C. Pozostaw wyłączone dla urządzeń obsługujących tylko RF.",
     "virtualRemoteType": "Typ wirtualnego pilota",
     "virtualRemoteIndex": "Indeks wirtualnego pilota",
-    "refreshInterval": "Interwał odświeżania (sekundy)"
+    "refreshInterval": "Interwał odświeżania (sekundy)",
+    "not_demandflow": "Moduł nie jest podłączony do DemandFlow ani QualityFlow."
   },
   "errors": {
     "device_unreachable": "Urządzenie jest niedostępne. Sprawdź adres IP i połączenie sieciowe.",
     "api_v2_required": "Tryb boost wymaga REST API v2 (firmware 3.0.0 lub nowszy)."
+  },
+  "demandflow": {
+    "zone": "Strefa",
+    "fault": "usterka",
+    "not_a_remote": "To urządzenie pokazuje tylko wartości. Do sterowania użyj pilota DemandFlow."
   }
 }

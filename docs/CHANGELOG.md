@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- New **`itho-demandflow-wifi`** driver (class `fan`, spec 007): the unit (`measure_string.df_status`, `measure_co2` plenum, `measure_number.exhaust_fan`, `measure_string.firmware_version`), one device per configured remote (`fan_mode` with the firmware's `presets`, `measure_string.last_command`; commands via `/api/v2/vremote` or `/api/v2/rfremote/command`) and one per zone from `GET /api/v2/demandflow/zones` (`measure_co2`, `measure_number.valve_position`, `measure_number.airflow`, `measure_humidity`). Roles in `store.role`. Flow: `df_set_fan_mode`, `df_fan_mode_changed`, `df_device_offline`, `df_device_online`. `NRGWatchApi.isDemandFlow()`, `getVirtualRemotes()`, `sendRemoteCommand()`, `getDemandFlowZones()`.
+
 ### Fixed
 - `WPU_MANUAL_CONTROLS`: `ch_release` 32 → 33, `cooling_release` 33 → 34 (module wiki, "Manual control").
 - `setWpuSetting()` used firmware label ids as setting indexes. The index differs per WPU firmware table, so other settings could be written. It now resolves the index by label (`findSettingIndex()`) and writes nothing without an exact match. **Anyone who used the `wpu_set_setting` card should check the heat pump settings.**

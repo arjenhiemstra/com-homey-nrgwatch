@@ -15,10 +15,16 @@
     "enableVirtualRemote_desc": "Verwenden Sie eine über I2C verbundene virtuelle Fernbedienung. Für reine RF-Geräte deaktiviert lassen.",
     "virtualRemoteType": "Typ der virtuellen Fernbedienung",
     "virtualRemoteIndex": "Index der virtuellen Fernbedienung",
-    "refreshInterval": "Aktualisierungsintervall (Sekunden)"
+    "refreshInterval": "Aktualisierungsintervall (Sekunden)",
+    "not_demandflow": "Das Modul ist nicht mit einer DemandFlow oder QualityFlow verbunden."
   },
   "errors": {
     "device_unreachable": "Gerät ist nicht erreichbar. Überprüfen Sie die IP-Adresse und Netzwerkverbindung.",
     "api_v2_required": "Der Boost-Modus erfordert REST API v2 (Firmware 3.0.0 oder neuer)."
+  },
+  "demandflow": {
+    "zone": "Zone",
+    "fault": "Störung",
+    "not_a_remote": "Dieses Gerät zeigt nur Werte. Zum Steuern eine Fernbedienung der DemandFlow verwenden."
   }
 }
