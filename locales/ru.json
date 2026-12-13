@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Используйте виртуальный пульт, подключенный по I2C. Оставьте выключенным для устройств только с RF.",
     "virtualRemoteType": "Тип виртуального пульта",
     "virtualRemoteIndex": "Индекс виртуального пульта",
-    "refreshInterval": "Интервал обновления (секунды)"
+    "refreshInterval": "Интервал обновления (секунды)",
+    "not_autotemp": "Модуль не подключён к AutoTemp."
   },
   "errors": {
     "device_unreachable": "Устройство недоступно. Проверьте IP-адрес и сетевое соединение.",
     "api_v2_required": "Для режима буст требуется REST API v2 (прошивка 3.0.0 или новее)."
+  },
+  "autotemp": {
+    "room": "Комната",
+    "temperature": "температура",
+    "setpoint": "заданная температура",
+    "power": "мощность отопления",
+    "no_warnings": "нет",
+    "state_none": "ещё не прочитано",
+    "state_reading": "чтение",
+    "state_ok": "прочитано",
+    "state_partial": "прочитано частично",
+    "state_unsupported": "не поддерживается этим блоком",
+    "state_error": "ошибка чтения",
+    "state_unknown": "неизвестно"
   }
 }

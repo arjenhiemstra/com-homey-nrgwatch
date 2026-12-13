@@ -1,0 +1,112 @@
+{
+  "triggers": [
+    {
+      "id": "autotemp_device_offline",
+      "title": {
+        "en": "Device went offline",
+        "nl": "Apparaat is offline gegaan",
+        "de": "Gerät ist offline gegangen",
+        "fr": "L'appareil est hors ligne",
+        "it": "Il dispositivo è andato offline",
+        "sv": "Enheten gick offline",
+        "no": "Enheten gikk frakoblet",
+        "es": "El dispositivo se desconectó",
+        "da": "Enheden gik offline",
+        "ru": "Устройство ушло в оффлайн",
+        "pl": "Urządzenie przeszło w tryb offline",
+        "ko": "장치가 오프라인 상태가 되었습니다"
+      }
+    },
+    {
+      "id": "autotemp_device_online",
+      "title": {
+        "en": "Device came online",
+        "nl": "Apparaat is online gekomen",
+        "de": "Gerät ist online gegangen",
+        "fr": "L'appareil est en ligne",
+        "it": "Il dispositivo è tornato online",
+        "sv": "Enheten kom online",
+        "no": "Enheten kom tilkoblet",
+        "es": "El dispositivo se conectó",
+        "da": "Enheden kom online",
+        "ru": "Устройство снова в сети",
+        "pl": "Urządzenie przeszło w tryb online",
+        "ko": "장치가 온라인 상태가 되었습니다"
+      }
+    },
+    {
+      "id": "autotemp_warnings_changed",
+      "title": {
+        "en": "Configuration warnings changed",
+        "nl": "Configuratiewaarschuwingen gewijzigd",
+        "de": "Konfigurationswarnungen geändert",
+        "fr": "Avertissements de configuration modifiés",
+        "it": "Avvisi di configurazione cambiati",
+        "sv": "Konfigurationsvarningar ändrades",
+        "no": "Konfigurasjonsvarsler endret",
+        "es": "Avisos de configuración cambiados",
+        "da": "Konfigurationsadvarsler ændret",
+        "ru": "Предупреждения конфигурации изменились",
+        "pl": "Ostrzeżenia konfiguracji zmienione",
+        "ko": "구성 경고가 변경되었습니다"
+      },
+      "tokens": [
+        {
+          "name": "warnings",
+          "type": "string",
+          "title": {
+            "en": "Warnings",
+            "nl": "Waarschuwingen",
+            "de": "Warnungen",
+            "fr": "Avertissements",
+            "it": "Avvisi",
+            "sv": "Varningar",
+            "no": "Varsler",
+            "es": "Avisos",
+            "da": "Advarsler",
+            "ru": "Предупреждения",
+            "pl": "Ostrzeżenia",
+            "ko": "경고"
+          }
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "title": {
+            "en": "Number of warnings",
+            "nl": "Aantal waarschuwingen",
+            "de": "Anzahl Warnungen",
+            "fr": "Nombre d'avertissements",
+            "it": "Numero di avvisi",
+            "sv": "Antal varningar",
+            "no": "Antall varsler",
+            "es": "Número de avisos",
+            "da": "Antal advarsler",
+            "ru": "Число предупреждений",
+            "pl": "Liczba ostrzeżeń",
+            "ko": "경고 수"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "autotemp_refresh_rooms",
+      "title": {
+        "en": "Read room configuration again",
+        "nl": "Kamerconfiguratie opnieuw lezen",
+        "de": "Raumkonfiguration neu lesen",
+        "fr": "Relire la configuration des pièces",
+        "it": "Rileggi la configurazione delle stanze",
+        "sv": "Läs rumskonfigurationen igen",
+        "no": "Les romkonfigurasjonen igjen",
+        "es": "Volver a leer la configuración de habitaciones",
+        "da": "Læs rumkonfigurationen igen",
+        "ru": "Прочитать конфигурацию комнат заново",
+        "pl": "Odczytaj ponownie konfigurację pomieszczeń",
+        "ko": "방 구성 다시 읽기"
+      }
+    }
+  ]
+}

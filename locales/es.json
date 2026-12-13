@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Use un mando virtual conectado por I2C. Déjelo desactivado para unidades que solo usan RF.",
     "virtualRemoteType": "Tipo de mando virtual",
     "virtualRemoteIndex": "Índice del mando virtual",
-    "refreshInterval": "Intervalo de actualización (segundos)"
+    "refreshInterval": "Intervalo de actualización (segundos)",
+    "not_autotemp": "El módulo no está conectado a un AutoTemp."
   },
   "errors": {
     "device_unreachable": "El dispositivo no es accesible. Compruebe la dirección IP y la conexión de red.",
     "api_v2_required": "El modo boost requiere la API REST v2 (firmware 3.0.0 o posterior)."
+  },
+  "autotemp": {
+    "room": "Habitación",
+    "temperature": "temperatura",
+    "setpoint": "consigna",
+    "power": "potencia de calefacción",
+    "no_warnings": "ninguno",
+    "state_none": "aún no leído",
+    "state_reading": "leyendo",
+    "state_ok": "leído",
+    "state_partial": "leído parcialmente",
+    "state_unsupported": "no compatible con esta unidad",
+    "state_error": "lectura fallida",
+    "state_unknown": "desconocido"
   }
 }

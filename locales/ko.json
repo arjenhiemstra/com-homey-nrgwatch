@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "I2C로 연결된 가상 리모컨을 사용합니다. RF 전용 장치에서는 비활성화하세요.",
     "virtualRemoteType": "가상 리모컨 유형",
     "virtualRemoteIndex": "가상 리모컨 인덱스",
-    "refreshInterval": "새로고침 간격(초)"
+    "refreshInterval": "새로고침 간격(초)",
+    "not_autotemp": "모듈이 AutoTemp에 연결되어 있지 않습니다."
   },
   "errors": {
     "device_unreachable": "장치에 연결할 수 없습니다. IP 주소와 네트워크 연결을 확인하세요.",
     "api_v2_required": "부스트 모드에는 REST API v2(펌웨어 3.0.0 이상)가 필요합니다."
+  },
+  "autotemp": {
+    "room": "방",
+    "temperature": "온도",
+    "setpoint": "설정 온도",
+    "power": "난방 출력",
+    "no_warnings": "없음",
+    "state_none": "아직 읽지 않음",
+    "state_reading": "읽는 중",
+    "state_ok": "읽음",
+    "state_partial": "일부 읽음",
+    "state_unsupported": "이 유닛에서 지원되지 않음",
+    "state_error": "읽기 실패",
+    "state_unknown": "알 수 없음"
   }
 }

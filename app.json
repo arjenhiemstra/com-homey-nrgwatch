@@ -53,6 +53,116 @@
   "flow": {
     "triggers": [
       {
+        "id": "autotemp_device_offline",
+        "title": {
+          "en": "Device went offline",
+          "nl": "Apparaat is offline gegaan",
+          "de": "Gerät ist offline gegangen",
+          "fr": "L'appareil est hors ligne",
+          "it": "Il dispositivo è andato offline",
+          "sv": "Enheten gick offline",
+          "no": "Enheten gikk frakoblet",
+          "es": "El dispositivo se desconectó",
+          "da": "Enheden gik offline",
+          "ru": "Устройство ушло в оффлайн",
+          "pl": "Urządzenie przeszło w tryb offline",
+          "ko": "장치가 오프라인 상태가 되었습니다"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-autotemp-wifi"
+          }
+        ]
+      },
+      {
+        "id": "autotemp_device_online",
+        "title": {
+          "en": "Device came online",
+          "nl": "Apparaat is online gekomen",
+          "de": "Gerät ist online gegangen",
+          "fr": "L'appareil est en ligne",
+          "it": "Il dispositivo è tornato online",
+          "sv": "Enheten kom online",
+          "no": "Enheten kom tilkoblet",
+          "es": "El dispositivo se conectó",
+          "da": "Enheden kom online",
+          "ru": "Устройство снова в сети",
+          "pl": "Urządzenie przeszło w tryb online",
+          "ko": "장치가 온라인 상태가 되었습니다"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-autotemp-wifi"
+          }
+        ]
+      },
+      {
+        "id": "autotemp_warnings_changed",
+        "title": {
+          "en": "Configuration warnings changed",
+          "nl": "Configuratiewaarschuwingen gewijzigd",
+          "de": "Konfigurationswarnungen geändert",
+          "fr": "Avertissements de configuration modifiés",
+          "it": "Avvisi di configurazione cambiati",
+          "sv": "Konfigurationsvarningar ändrades",
+          "no": "Konfigurasjonsvarsler endret",
+          "es": "Avisos de configuración cambiados",
+          "da": "Konfigurationsadvarsler ændret",
+          "ru": "Предупреждения конфигурации изменились",
+          "pl": "Ostrzeżenia konfiguracji zmienione",
+          "ko": "구성 경고가 변경되었습니다"
+        },
+        "tokens": [
+          {
+            "name": "warnings",
+            "type": "string",
+            "title": {
+              "en": "Warnings",
+              "nl": "Waarschuwingen",
+              "de": "Warnungen",
+              "fr": "Avertissements",
+              "it": "Avvisi",
+              "sv": "Varningar",
+              "no": "Varsler",
+              "es": "Avisos",
+              "da": "Advarsler",
+              "ru": "Предупреждения",
+              "pl": "Ostrzeżenia",
+              "ko": "경고"
+            }
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "title": {
+              "en": "Number of warnings",
+              "nl": "Aantal waarschuwingen",
+              "de": "Anzahl Warnungen",
+              "fr": "Nombre d'avertissements",
+              "it": "Numero di avvisi",
+              "sv": "Antal varningar",
+              "no": "Antall varsler",
+              "es": "Número de avisos",
+              "da": "Antal advarsler",
+              "ru": "Число предупреждений",
+              "pl": "Liczba ostrzeżeń",
+              "ko": "경고 수"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-autotemp-wifi"
+          }
+        ]
+      },
+      {
         "id": "cve_fan_mode_changed",
         "title": {
           "en": "The fan mode has changed",
@@ -1601,6 +1711,30 @@
     ],
     "actions": [
       {
+        "id": "autotemp_refresh_rooms",
+        "title": {
+          "en": "Read room configuration again",
+          "nl": "Kamerconfiguratie opnieuw lezen",
+          "de": "Raumkonfiguration neu lesen",
+          "fr": "Relire la configuration des pièces",
+          "it": "Rileggi la configurazione delle stanze",
+          "sv": "Läs rumskonfigurationen igen",
+          "no": "Les romkonfigurasjonen igjen",
+          "es": "Volver a leer la configuración de habitaciones",
+          "da": "Læs rumkonfigurationen igen",
+          "ru": "Прочитать конфигурацию комнат заново",
+          "pl": "Odczytaj ponownie konfigurację pomieszczeń",
+          "ko": "방 구성 다시 읽기"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itho-autotemp-wifi"
+          }
+        ]
+      },
+      {
         "id": "cve_set_fan_mode",
         "title": {
           "en": "Set fan mode",
@@ -2954,6 +3088,364 @@
     ]
   },
   "drivers": [
+    {
+      "name": {
+        "en": "NRG.Watch Itho AutoTemp Wifi"
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "class": "sensor",
+      "capabilities": [
+        "measure_string.rooms_state",
+        "measure_number.room_count",
+        "measure_string.room_warnings",
+        "measure_string.firmware_version",
+        "button.refresh_rooms"
+      ],
+      "pair": [
+        {
+          "id": "loading",
+          "template": "loading"
+        },
+        {
+          "id": "set_ip"
+        },
+        {
+          "id": "get_data",
+          "template": "loading",
+          "options": {
+            "text": {
+              "en": "Searching for devices",
+              "nl": "Zoeken naar apparaten",
+              "de": "Suche nach Geräten",
+              "fr": "Recherche d'appareils",
+              "it": "Ricerca dispositivi",
+              "sv": "Söker efter enheter",
+              "no": "Søker etter enheter",
+              "es": "Buscando dispositivos",
+              "da": "Søger efter enheder",
+              "ru": "Поиск устройств",
+              "pl": "Wyszukiwanie urządzeń",
+              "ko": "기기 검색 중"
+            }
+          }
+        },
+        {
+          "id": "set_settings"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "images": {
+        "small": "/drivers/itho-autotemp-wifi/assets/images/small.png",
+        "large": "/drivers/itho-autotemp-wifi/assets/images/large.png",
+        "xlarge": "/drivers/itho-autotemp-wifi/assets/images/xlarge.png"
+      },
+      "capabilitiesOptions": {
+        "measure_string.rooms_state": {
+          "title": {
+            "en": "Room configuration",
+            "nl": "Kamerconfiguratie",
+            "de": "Raumkonfiguration",
+            "fr": "Configuration des pièces",
+            "it": "Configurazione stanze",
+            "sv": "Rumskonfiguration",
+            "no": "Romkonfigurasjon",
+            "es": "Configuración de habitaciones",
+            "da": "Rumkonfiguration",
+            "ru": "Конфигурация комнат",
+            "pl": "Konfiguracja pomieszczeń",
+            "ko": "방 구성"
+          }
+        },
+        "measure_number.room_count": {
+          "title": {
+            "en": "Rooms",
+            "nl": "Kamers",
+            "de": "Räume",
+            "fr": "Pièces",
+            "it": "Stanze",
+            "sv": "Rum",
+            "no": "Rom",
+            "es": "Habitaciones",
+            "da": "Rum",
+            "ru": "Комнаты",
+            "pl": "Pomieszczenia",
+            "ko": "방 수"
+          }
+        },
+        "measure_string.room_warnings": {
+          "title": {
+            "en": "Configuration warnings",
+            "nl": "Configuratiewaarschuwingen",
+            "de": "Konfigurationswarnungen",
+            "fr": "Avertissements de configuration",
+            "it": "Avvisi di configurazione",
+            "sv": "Konfigurationsvarningar",
+            "no": "Konfigurasjonsvarsler",
+            "es": "Avisos de configuración",
+            "da": "Konfigurationsadvarsler",
+            "ru": "Предупреждения конфигурации",
+            "pl": "Ostrzeżenia konfiguracji",
+            "ko": "구성 경고"
+          }
+        },
+        "measure_string.firmware_version": {
+          "title": {
+            "en": "Firmware version",
+            "nl": "Firmwareversie",
+            "de": "Firmware-Version",
+            "fr": "Version du firmware",
+            "it": "Versione firmware",
+            "sv": "Firmwareversion",
+            "no": "Firmwareversjon",
+            "es": "Versión de firmware",
+            "da": "Firmwareversion",
+            "ru": "Версия прошивки",
+            "pl": "Wersja firmware",
+            "ko": "펌웨어 버전"
+          }
+        },
+        "button.refresh_rooms": {
+          "maintenanceAction": true,
+          "title": {
+            "en": "Read room configuration again",
+            "nl": "Kamerconfiguratie opnieuw lezen",
+            "de": "Raumkonfiguration neu lesen",
+            "fr": "Relire la configuration des pièces",
+            "it": "Rileggi la configurazione delle stanze",
+            "sv": "Läs rumskonfigurationen igen",
+            "no": "Les romkonfigurasjonen igjen",
+            "es": "Volver a leer la configuración de habitaciones",
+            "da": "Læs rumkonfigurationen igen",
+            "ru": "Прочитать конфигурацию комнат заново",
+            "pl": "Odczytaj ponownie konfigurację pomieszczeń",
+            "ko": "방 구성 다시 읽기"
+          },
+          "desc": {
+            "en": "Asks the module to read the rooms and valves from the AutoTemp again, after a change to the installation",
+            "nl": "Laat de module de kamers en kleppen opnieuw van de AutoTemp lezen, na een wijziging van de installatie",
+            "de": "Lässt das Modul die Räume und Ventile erneut von der AutoTemp lesen, nach einer Änderung der Anlage",
+            "fr": "Demande au module de relire les pièces et les vannes de l'AutoTemp, après une modification de l'installation",
+            "it": "Chiede al modulo di rileggere stanze e valvole dall'AutoTemp, dopo una modifica all'impianto",
+            "sv": "Låter modulen läsa rum och ventiler från AutoTemp igen, efter en ändring av installationen",
+            "no": "Lar modulen lese rom og ventiler fra AutoTemp igjen, etter en endring av installasjonen",
+            "es": "Pide al módulo que vuelva a leer las habitaciones y válvulas del AutoTemp, tras un cambio en la instalación",
+            "da": "Beder modulet om at læse rum og ventiler fra AutoTemp igen efter en ændring af installationen",
+            "ru": "Просит модуль заново прочитать комнаты и клапаны из AutoTemp после изменения установки",
+            "pl": "Prosi moduł o ponowne odczytanie pomieszczeń i zaworów z AutoTemp po zmianie instalacji",
+            "ko": "설치 변경 후 모듈이 AutoTemp에서 방과 밸브를 다시 읽도록 요청합니다"
+          }
+        }
+      },
+      "id": "itho-autotemp-wifi",
+      "settings": [
+        {
+          "type": "text",
+          "label": {
+            "en": "IP Address or Hostname",
+            "nl": "IP Adres of Hostnaam",
+            "da": "IP-adresse eller værtsnavn",
+            "de": "IP-Adresse oder Hostname",
+            "es": "Dirección IP o nombre de host",
+            "fr": "Adresse IP ou nom d'hôte",
+            "it": "Indirizzo IP o nome host",
+            "ko": "IP 주소 또는 호스트명",
+            "no": "IP-adresse eller vertsnavn",
+            "pl": "Adres IP lub nazwa hosta",
+            "ru": "IP-адрес или имя хоста",
+            "sv": "IP-adress eller värdnamn"
+          },
+          "id": "host",
+          "placeholder": {
+            "en": "http://nrg.local",
+            "nl": "http://nrg.local",
+            "da": "http://nrg.local",
+            "de": "http://nrg.local",
+            "es": "http://nrg.local",
+            "fr": "http://nrg.local",
+            "it": "http://nrg.local",
+            "ko": "http://nrg.local",
+            "no": "http://nrg.local",
+            "pl": "http://nrg.local",
+            "ru": "http://nrg.local",
+            "sv": "http://nrg.local"
+          }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Authentication",
+            "nl": "Authenticatie",
+            "da": "Godkendelse",
+            "de": "Authentifizierung",
+            "es": "Autenticación",
+            "fr": "Authentification",
+            "it": "Autenticazione",
+            "ko": "인증",
+            "no": "Autentisering",
+            "pl": "Uwierzytelnianie",
+            "ru": "Аутентификация",
+            "sv": "Autentisering"
+          },
+          "children": [
+            {
+              "id": "isAuthenticated",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Does the API require authentication?",
+                "nl": "Heeft de API authenticatie nodig?",
+                "da": "Kræver API'en godkendelse?",
+                "de": "Benötigt die API eine Authentifizierung?",
+                "es": "¿La API requiere autenticación?",
+                "fr": "L'API nécessite-t-elle une authentification ?",
+                "it": "L'API richiede autenticazione?",
+                "ko": "API에 인증이 필요합니까?",
+                "no": "Krever API-autentisering?",
+                "pl": "Czy API wymaga uwierzytelnienia?",
+                "ru": "Требуется ли аутентификация для API?",
+                "sv": "Kräver API:et autentisering?"
+              },
+              "hint": {
+                "en": "Enable this only when authentication is enabled on the device.",
+                "nl": "Schakel dit in alleen wanneer authenticatie is ingeschakeld op het apparaat.",
+                "da": "Aktivér kun dette, når godkendelse er aktiveret på enheden.",
+                "de": "Aktivieren Sie dies nur, wenn die Authentifizierung auf dem Gerät aktiviert ist.",
+                "es": "Actívelo solo cuando la autenticación esté habilitada en el dispositivo.",
+                "fr": "Activez ceci uniquement lorsque l'authentification est activée sur l'appareil.",
+                "it": "Abilita solo quando l'autenticazione è attivata sul dispositivo.",
+                "ko": "장치에서 인증이 활성화된 경우에만 활성화하세요.",
+                "no": "Aktiver kun dette når autentisering er aktivert på enheten.",
+                "pl": "Włącz tylko wtedy, gdy uwierzytelnianie jest włączone na urządzeniu.",
+                "ru": "Включайте это только если на устройстве включена аутентификация.",
+                "sv": "Aktivera detta endast när autentisering är aktiverat på enheten."
+              }
+            },
+            {
+              "type": "text",
+              "label": {
+                "en": "Username",
+                "nl": "Gebruikersnaam",
+                "da": "Brugernavn",
+                "de": "Benutzername",
+                "es": "Nombre de usuario",
+                "fr": "Nom d'utilisateur",
+                "it": "Nome utente",
+                "ko": "사용자 이름",
+                "no": "Brukernavn",
+                "pl": "Nazwa użytkownika",
+                "ru": "Имя пользователя",
+                "sv": "Användarnamn"
+              },
+              "id": "username",
+              "placeholder": {
+                "en": "your-username",
+                "nl": "jouw-gebruikersnaam",
+                "da": "dit-brugernavn",
+                "de": "Ihr-Benutzername",
+                "es": "tu-nombredeusuario",
+                "fr": "votre-nomutilisateur",
+                "it": "tuo-nomeutente",
+                "ko": "사용자이름",
+                "no": "ditt-brukernavn",
+                "pl": "twoja-nazwa-uzytkownika",
+                "ru": "ваше-имя-пользователя",
+                "sv": "ditt-användarnamn"
+              }
+            },
+            {
+              "type": "password",
+              "label": {
+                "en": "Password",
+                "nl": "Wachtwoord",
+                "da": "Adgangskode",
+                "de": "Passwort",
+                "es": "Contraseña",
+                "fr": "Mot de passe",
+                "it": "Password",
+                "ko": "비밀번호",
+                "no": "Passord",
+                "pl": "Hasło",
+                "ru": "Пароль",
+                "sv": "Lösenord"
+              },
+              "id": "password",
+              "placeholder": {
+                "en": "your-password",
+                "nl": "jouw-wachtwoord",
+                "da": "din-adgangskode",
+                "de": "Ihr-Passwort",
+                "es": "tu-contraseña",
+                "fr": "votre-motdepasse",
+                "it": "tua-password",
+                "ko": "비밀번호",
+                "no": "ditt-passord",
+                "pl": "twoje-haslo",
+                "ru": "ваш-пароль",
+                "sv": "ditt-lösenord"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device Options",
+            "nl": "Apparaat Opties",
+            "da": "Enhedsindstillinger",
+            "de": "Geräteoptionen",
+            "es": "Opciones de dispositivo",
+            "fr": "Options de l'appareil",
+            "it": "Opzioni dispositivo",
+            "ko": "장치 옵션",
+            "no": "Enhetsalternativer",
+            "pl": "Opcje urządzenia",
+            "ru": "Параметры устройства",
+            "sv": "Enhetsalternativ"
+          },
+          "children": [
+            {
+              "id": "refreshInterval",
+              "type": "number",
+              "value": 15,
+              "min": 5,
+              "label": {
+                "en": "Refresh Interval (seconds)",
+                "nl": "Verversingsinterval (seconden)",
+                "da": "Opdateringsinterval (sekunder)",
+                "de": "Aktualisierungsintervall (Sekunden)",
+                "es": "Intervalo de actualización (segundos)",
+                "fr": "Intervalle de rafraîchissement (secondes)",
+                "it": "Intervallo di aggiornamento (secondi)",
+                "ko": "새로고침 간격(초)",
+                "no": "Oppdateringsintervall (sekunder)",
+                "pl": "Interwał odświeżania (sekundy)",
+                "ru": "Интервал обновления (секунды)",
+                "sv": "Uppdateringsintervall (sekunder)"
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "name": {
         "en": "NRG.Watch Itho CVE Wifi"
@@ -6488,6 +6980,25 @@
     }
   },
   "discovery": {
+    "itho-autotemp-wifi": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{host}}",
+      "conditions": [
+        [
+          {
+            "field": "host",
+            "match": {
+              "type": "regex",
+              "value": "nrg-itho-[a-z0-9][a-z0-9][a-z0-9][a-z0-9].local"
+            }
+          }
+        ]
+      ]
+    },
     "itho-cve-wifi": {
       "type": "mdns-sd",
       "mdns-sd": {

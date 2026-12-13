@@ -1,0 +1,168 @@
+{
+  "name": {
+    "en": "NRG.Watch Itho AutoTemp Wifi"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "class": "sensor",
+  "capabilities": [
+    "measure_string.rooms_state",
+    "measure_number.room_count",
+    "measure_string.room_warnings",
+    "measure_string.firmware_version",
+    "button.refresh_rooms"
+  ],
+  "pair": [
+    {
+      "id": "loading",
+      "template": "loading"
+    },
+    {
+      "id": "set_ip"
+    },
+    {
+      "id": "get_data",
+      "template": "loading",
+      "options": {
+        "text": {
+          "en": "Searching for devices",
+          "nl": "Zoeken naar apparaten",
+          "de": "Suche nach Geräten",
+          "fr": "Recherche d'appareils",
+          "it": "Ricerca dispositivi",
+          "sv": "Söker efter enheter",
+          "no": "Søker etter enheter",
+          "es": "Buscando dispositivos",
+          "da": "Søger efter enheder",
+          "ru": "Поиск устройств",
+          "pl": "Wyszukiwanie urządzeń",
+          "ko": "기기 검색 중"
+        }
+      }
+    },
+    {
+      "id": "set_settings"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    },
+    {
+      "id": "done",
+      "template": "done"
+    }
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "capabilitiesOptions": {
+    "measure_string.rooms_state": {
+      "title": {
+        "en": "Room configuration",
+        "nl": "Kamerconfiguratie",
+        "de": "Raumkonfiguration",
+        "fr": "Configuration des pièces",
+        "it": "Configurazione stanze",
+        "sv": "Rumskonfiguration",
+        "no": "Romkonfigurasjon",
+        "es": "Configuración de habitaciones",
+        "da": "Rumkonfiguration",
+        "ru": "Конфигурация комнат",
+        "pl": "Konfiguracja pomieszczeń",
+        "ko": "방 구성"
+      }
+    },
+    "measure_number.room_count": {
+      "title": {
+        "en": "Rooms",
+        "nl": "Kamers",
+        "de": "Räume",
+        "fr": "Pièces",
+        "it": "Stanze",
+        "sv": "Rum",
+        "no": "Rom",
+        "es": "Habitaciones",
+        "da": "Rum",
+        "ru": "Комнаты",
+        "pl": "Pomieszczenia",
+        "ko": "방 수"
+      }
+    },
+    "measure_string.room_warnings": {
+      "title": {
+        "en": "Configuration warnings",
+        "nl": "Configuratiewaarschuwingen",
+        "de": "Konfigurationswarnungen",
+        "fr": "Avertissements de configuration",
+        "it": "Avvisi di configurazione",
+        "sv": "Konfigurationsvarningar",
+        "no": "Konfigurasjonsvarsler",
+        "es": "Avisos de configuración",
+        "da": "Konfigurationsadvarsler",
+        "ru": "Предупреждения конфигурации",
+        "pl": "Ostrzeżenia konfiguracji",
+        "ko": "구성 경고"
+      }
+    },
+    "measure_string.firmware_version": {
+      "title": {
+        "en": "Firmware version",
+        "nl": "Firmwareversie",
+        "de": "Firmware-Version",
+        "fr": "Version du firmware",
+        "it": "Versione firmware",
+        "sv": "Firmwareversion",
+        "no": "Firmwareversjon",
+        "es": "Versión de firmware",
+        "da": "Firmwareversion",
+        "ru": "Версия прошивки",
+        "pl": "Wersja firmware",
+        "ko": "펌웨어 버전"
+      }
+    },
+    "button.refresh_rooms": {
+      "maintenanceAction": true,
+      "title": {
+        "en": "Read room configuration again",
+        "nl": "Kamerconfiguratie opnieuw lezen",
+        "de": "Raumkonfiguration neu lesen",
+        "fr": "Relire la configuration des pièces",
+        "it": "Rileggi la configurazione delle stanze",
+        "sv": "Läs rumskonfigurationen igen",
+        "no": "Les romkonfigurasjonen igjen",
+        "es": "Volver a leer la configuración de habitaciones",
+        "da": "Læs rumkonfigurationen igen",
+        "ru": "Прочитать конфигурацию комнат заново",
+        "pl": "Odczytaj ponownie konfigurację pomieszczeń",
+        "ko": "방 구성 다시 읽기"
+      },
+      "desc": {
+        "en": "Asks the module to read the rooms and valves from the AutoTemp again, after a change to the installation",
+        "nl": "Laat de module de kamers en kleppen opnieuw van de AutoTemp lezen, na een wijziging van de installatie",
+        "de": "Lässt das Modul die Räume und Ventile erneut von der AutoTemp lesen, nach einer Änderung der Anlage",
+        "fr": "Demande au module de relire les pièces et les vannes de l'AutoTemp, après une modification de l'installation",
+        "it": "Chiede al modulo di rileggere stanze e valvole dall'AutoTemp, dopo una modifica all'impianto",
+        "sv": "Låter modulen läsa rum och ventiler från AutoTemp igen, efter en ändring av installationen",
+        "no": "Lar modulen lese rom og ventiler fra AutoTemp igjen, etter en endring av installasjonen",
+        "es": "Pide al módulo que vuelva a leer las habitaciones y válvulas del AutoTemp, tras un cambio en la instalación",
+        "da": "Beder modulet om at læse rum og ventiler fra AutoTemp igen efter en ændring af installationen",
+        "ru": "Просит модуль заново прочитать комнаты и клапаны из AutoTemp после изменения установки",
+        "pl": "Prosi moduł o ponowne odczytanie pomieszczeń i zaworów z AutoTemp po zmianie instalacji",
+        "ko": "설치 변경 후 모듈이 AutoTemp에서 방과 밸브를 다시 읽도록 요청합니다"
+      }
+    }
+  }
+}

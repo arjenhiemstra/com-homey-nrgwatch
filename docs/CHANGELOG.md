@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- New **`itho-autotemp-wifi`** driver (class `sensor`, spec 004): one device per module connected to an AutoTemp. Capabilities `measure_string.rooms_state`, `measure_number.room_count`, `measure_string.room_warnings`, `measure_string.firmware_version`, maintenance `button.refresh_rooms`; per room (letter A to L, from `GET /api/v2/autotemp/rooms`) `measure_temperature.room_<l>`, `measure_temperature.setpoint_<l>` and `measure_number.power_<l>` with the room name as title, values from the status keys `Room <n> temp`, `Room <n> setp`, `Room <n> power % (%)`. Flow: `autotemp_device_offline`, `autotemp_device_online`, `autotemp_warnings_changed` (tokens warnings, count), action `autotemp_refresh_rooms`. A module that never read the unit gets a `POST /api/v2/autotemp/rooms/refresh` on the first poll. `NRGWatchApi.isAutotemp()`, `getAutotempRooms()`, `refreshAutotempRooms()`.
+
 ### Fixed
 - `WPU_MANUAL_CONTROLS`: `ch_release` 32 → 33, `cooling_release` 33 → 34 (module wiki, "Manual control").
 - `setWpuSetting()` used firmware label ids as setting indexes. The index differs per WPU firmware table, so other settings could be written. It now resolves the index by label (`findSettingIndex()`) and writes nothing without an exact match. **Anyone who used the `wpu_set_setting` card should check the heat pump settings.**

@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Verwenden Sie eine über I2C verbundene virtuelle Fernbedienung. Für reine RF-Geräte deaktiviert lassen.",
     "virtualRemoteType": "Typ der virtuellen Fernbedienung",
     "virtualRemoteIndex": "Index der virtuellen Fernbedienung",
-    "refreshInterval": "Aktualisierungsintervall (Sekunden)"
+    "refreshInterval": "Aktualisierungsintervall (Sekunden)",
+    "not_autotemp": "Das Modul ist nicht mit einer AutoTemp verbunden."
   },
   "errors": {
     "device_unreachable": "Gerät ist nicht erreichbar. Überprüfen Sie die IP-Adresse und Netzwerkverbindung.",
     "api_v2_required": "Der Boost-Modus erfordert REST API v2 (Firmware 3.0.0 oder neuer)."
+  },
+  "autotemp": {
+    "room": "Raum",
+    "temperature": "Temperatur",
+    "setpoint": "Sollwert",
+    "power": "Heizleistung",
+    "no_warnings": "keine",
+    "state_none": "noch nicht gelesen",
+    "state_reading": "wird gelesen",
+    "state_ok": "gelesen",
+    "state_partial": "teilweise gelesen",
+    "state_unsupported": "von dieser Einheit nicht unterstützt",
+    "state_error": "Lesen fehlgeschlagen",
+    "state_unknown": "unbekannt"
   }
 }

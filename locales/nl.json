@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Gebruik een virtuele afstandsbediening via I2C. Laat uitgeschakeld voor apparaten die alleen RF ondersteunen.",
     "virtualRemoteType": "Type virtuele afstandsbediening",
     "virtualRemoteIndex": "Index virtuele afstandsbediening",
-    "refreshInterval": "Verversinterval (seconden)"
+    "refreshInterval": "Verversinterval (seconden)",
+    "not_autotemp": "De module is niet verbonden met een AutoTemp."
   },
   "errors": {
     "device_unreachable": "Apparaat is niet bereikbaar. Controleer het IP-adres en de netwerkverbinding.",
     "api_v2_required": "Boostmodus vereist REST API v2 (firmware 3.0.0 of nieuwer)."
+  },
+  "autotemp": {
+    "room": "Kamer",
+    "temperature": "temperatuur",
+    "setpoint": "setpoint",
+    "power": "verwarmingsvermogen",
+    "no_warnings": "geen",
+    "state_none": "nog niet gelezen",
+    "state_reading": "bezig met lezen",
+    "state_ok": "gelezen",
+    "state_partial": "deels gelezen",
+    "state_unsupported": "niet ondersteund door deze unit",
+    "state_error": "lezen mislukt",
+    "state_unknown": "onbekend"
   }
 }

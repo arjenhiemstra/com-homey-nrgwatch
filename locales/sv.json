@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Använd en virtuell fjärrkontroll via I2C. Lämna inaktiverad för enheter som endast använder RF.",
     "virtualRemoteType": "Typ av virtuell fjärrkontroll",
     "virtualRemoteIndex": "Index för virtuell fjärrkontroll",
-    "refreshInterval": "Uppdateringsintervall (sekunder)"
+    "refreshInterval": "Uppdateringsintervall (sekunder)",
+    "not_autotemp": "Modulen är inte ansluten till en AutoTemp."
   },
   "errors": {
     "device_unreachable": "Enheten är inte nåbar. Kontrollera IP-adressen och nätverksanslutningen.",
     "api_v2_required": "Boostläge kräver REST API v2 (firmware 3.0.0 eller senare)."
+  },
+  "autotemp": {
+    "room": "Rum",
+    "temperature": "temperatur",
+    "setpoint": "börvärde",
+    "power": "värmeeffekt",
+    "no_warnings": "inga",
+    "state_none": "inte läst ännu",
+    "state_reading": "läser",
+    "state_ok": "läst",
+    "state_partial": "delvis läst",
+    "state_unsupported": "stöds inte av denna enhet",
+    "state_error": "läsning misslyckades",
+    "state_unknown": "okänd"
   }
 }

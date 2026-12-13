@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Użyj wirtualnego pilota podłączonego przez I2C. Pozostaw wyłączone dla urządzeń obsługujących tylko RF.",
     "virtualRemoteType": "Typ wirtualnego pilota",
     "virtualRemoteIndex": "Indeks wirtualnego pilota",
-    "refreshInterval": "Interwał odświeżania (sekundy)"
+    "refreshInterval": "Interwał odświeżania (sekundy)",
+    "not_autotemp": "Moduł nie jest podłączony do AutoTemp."
   },
   "errors": {
     "device_unreachable": "Urządzenie jest niedostępne. Sprawdź adres IP i połączenie sieciowe.",
     "api_v2_required": "Tryb boost wymaga REST API v2 (firmware 3.0.0 lub nowszy)."
+  },
+  "autotemp": {
+    "room": "Pomieszczenie",
+    "temperature": "temperatura",
+    "setpoint": "nastawa",
+    "power": "moc grzewcza",
+    "no_warnings": "brak",
+    "state_none": "jeszcze nie odczytano",
+    "state_reading": "odczyt",
+    "state_ok": "odczytano",
+    "state_partial": "odczytano częściowo",
+    "state_unsupported": "nieobsługiwane przez tę jednostkę",
+    "state_error": "odczyt nie powiódł się",
+    "state_unknown": "nieznany"
   }
 }

@@ -15,10 +15,25 @@
     "enableVirtualRemote_desc": "Bruk en virtuell fjernkontroll via I2C. La den være deaktivert for enheter som bare bruker RF.",
     "virtualRemoteType": "Type virtuell fjernkontroll",
     "virtualRemoteIndex": "Indeks for virtuell fjernkontroll",
-    "refreshInterval": "Oppdateringsintervall (sekunder)"
+    "refreshInterval": "Oppdateringsintervall (sekunder)",
+    "not_autotemp": "Modulen er ikke tilkoblet en AutoTemp."
   },
   "errors": {
     "device_unreachable": "Enheten er ikke tilgjengelig. Kontroller IP-adressen og nettverkstilkoblingen.",
     "api_v2_required": "Boost-modus krever REST API v2 (fastvare 3.0.0 eller nyere)."
+  },
+  "autotemp": {
+    "room": "Rom",
+    "temperature": "temperatur",
+    "setpoint": "settpunkt",
+    "power": "varmeeffekt",
+    "no_warnings": "ingen",
+    "state_none": "ikke lest ennå",
+    "state_reading": "leser",
+    "state_ok": "lest",
+    "state_partial": "delvis lest",
+    "state_unsupported": "ikke støttet av denne enheten",
+    "state_error": "lesing mislyktes",
+    "state_unknown": "ukjent"
   }
 }

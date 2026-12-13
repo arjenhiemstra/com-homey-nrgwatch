@@ -17,10 +17,25 @@
     "virtualRemoteIndex": "Virtual Remote Index",
     "refreshInterval": "Refresh Interval (seconds)",
     "rfDeviceType": "RF Device Type",
-    "rfDeviceIndex": "RF Device Index"
+    "rfDeviceIndex": "RF Device Index",
+    "not_autotemp": "The module is not connected to an AutoTemp."
   },
   "errors": {
     "device_unreachable": "Device is not reachable. Check the IP address and network connection.",
     "api_v2_required": "Boost mode requires REST API v2 (firmware 3.0.0 or newer)."
+  },
+  "autotemp": {
+    "room": "Room",
+    "temperature": "temperature",
+    "setpoint": "setpoint",
+    "power": "heating power",
+    "no_warnings": "none",
+    "state_none": "not read yet",
+    "state_reading": "reading",
+    "state_ok": "read",
+    "state_partial": "partly read",
+    "state_unsupported": "not supported by this unit",
+    "state_error": "read failed",
+    "state_unknown": "unknown"
   }
 }
